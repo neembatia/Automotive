@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirm Email - Automotive Platform{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body text-center py-5">
+                {% if confirmation %}
+                    <div class="mb-4">
+                        <i class="fas fa-check-circle fa-5x text-success"></i>
+                    </div>
+                    
+                    <h2 class="mb-3">Confirm Your Email Address</h2>
+                    
+                    <p class="lead mb-4">
+                        Please confirm that <strong>{{ confirmation.email_address.email }}</strong> 
+                        is your email address.
+                    </p>
+                    
+                    <form method="post" action="{% url 'account_confirm_email' confirmation.key %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="fas fa-check"></i> Confirm Email
+                        </button>
+                    </form>
+                {% else %}
+                    <div class="mb-4">
+                        <i class="fas fa-times-circle fa-5x text-danger"></i>
+                    </div>
+                    
+                    <h2 class="mb-3">Invalid Confirmation Link</h2>
+                    
+                    <p class="lead mb-4">
+                        This email confirmation link is invalid or has expired.
+                    </p>
+                    
+                    <a href="{% url 'account_email' %}" class="btn btn-primary">
+                        <i class="fas fa-redo"></i> Request New Confirmation Email
+                    </a>
+                {% endif %}
+                
+                <hr class="my-4">
+                
+                <p class="mb-0">
+                    <a href="{% url 'home' %}">
+                        <i class="fas fa-home"></i> Return to Home
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

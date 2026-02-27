@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Email Confirmed - Automotive Platform{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body text-center py-5">
+                <div class="mb-4">
+                    <i class="fas fa-check-circle fa-5x text-success"></i>
+                </div>
+                
+                <h2 class="mb-3">Email Confirmed!</h2>
+                
+                <p class="lead mb-4">
+                    Your email address <strong>{{ email }}</strong> has been verified successfully.
+                </p>
+                
+                <div class="alert alert-success">
+                    <i class="fas fa-thumbs-up"></i>
+                    You can now access all features of Automotive Platform!
+                </div>
+                
+                <div class="mt-4">
+                    <a href="{% url 'account_login' %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-sign-in-alt"></i> Login to Your Account
+                    </a>
+                </div>
+                
+                <hr class="my-4">
+                
+                <div class="text-center">
+                    <h5>What's next?</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-check text-success"></i> Browse cars for sale</li>
+                        <li class="mb-2"><i class="fas fa-check text-success"></i> Find carpool rides</li>
+                        <li class="mb-2"><i class="fas fa-check text-success"></i> Register your car to sell or carpool</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

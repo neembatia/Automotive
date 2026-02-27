@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Insurance Providers{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="fas fa-shield-alt"></i> Insurance Providers</h2>
+        <p class="lead">Compare insurance options for your vehicle</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for provider in providers %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                {% if provider.logo %}
+                    <img src="{{ provider.logo.url }}" alt="{{ provider.name }}" class="img-fluid mb-3" style="max-height: 80px;">
+                {% endif %}
+                <h4 class="card-title">{{ provider.name }}</h4>
+                <p class="card-text">{{ provider.description }}</p>
+                <a href="{{ provider.api_endpoint }}" target="_blank" class="btn btn-primary w-100">
+                    <i class="fas fa-external-link-alt"></i> Get Quote
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i> No insurance providers available at the moment. Please check back later!
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h4>Why Get Insurance?</h4>
+                <ul>
+                    <li>Legal requirement in most regions</li>
+                    <li>Protection against accidents and damages</li>
+                    <li>Coverage for theft and vandalism</li>
+                    <li>Peace of mind while driving</li>
+                    <li>Financial protection for you and others</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

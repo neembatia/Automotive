@@ -1,0 +1,19 @@
+Hello {{ user.username }}!
+
+Welcome to Automotive Platform!
+
+You're receiving this email because you've registered an account on our platform.
+
+To complete your registration and activate your account, please click the link below to confirm your email address:
+
+{{ activate_url }}
+
+If you didn't register for an account, you can safely ignore this email.
+
+This confirmation link will expire in 3 days.
+
+Best regards,
+The Automotive Platform Team
+
+---
+Need help? Contact us at dannmbatia@gmail.com

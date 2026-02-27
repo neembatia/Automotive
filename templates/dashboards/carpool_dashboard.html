@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Carpool Dashboard{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2><i class="fas fa-car-side"></i> My Carpool Listings</h2>
+            <a href="{% url 'create_carpool_listing' %}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Create New Listing
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for listing in user_listings %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h5 class="card-title mb-0">
+                        {{ listing.departure_location }} → {{ listing.destination }}
+                    </h5>
+                    <span class="badge bg-{{ listing.status|lower }}">
+                        {{ listing.get_status_display }}
+                    </span>
+                </div>
+                
+                <p class="card-text">
+                    <strong><i class="fas fa-calendar"></i> Date:</strong> {{ listing.departure_date }}<br>
+                    <strong><i class="fas fa-clock"></i> Time:</strong> {{ listing.departure_time }}<br>
+                    <strong><i class="fas fa-car"></i> Car:</strong> {{ listing.car.make }} {{ listing.car.model }}<br>
+                    <strong><i class="fas fa-chair"></i> Seats:</strong> {{ listing.available_seats }} / {{ listing.total_seats }}<br>
+                    <strong><i class="fas fa-dollar-sign"></i> Price:</strong> ${{ listing.price_per_seat }} per seat
+                </p>
+                
+                {% if listing.notes %}
+                <p class="card-text"><small class="text-muted">{{ listing.notes|truncatewords:10 }}</small></p>
+                {% endif %}
+                
+                <div class="d-flex gap-2 mt-3">
+                    <a href="{% url 'delete_carpool_listing' listing.id %}" class="btn btn-danger btn-sm" 
+                       onclick="return confirm('Are you sure you want to delete this listing?')">
+                        <i class="fas fa-trash"></i> Delete
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info">
+            <h5><i class="fas fa-info-circle"></i> No Carpool Listings Yet</h5>
+            <p>You haven't created any carpool listings. Click the "Create New Listing" button to get started!</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Carpool Listings{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="fas fa-users"></i> Available Carpools</h2>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Filter Carpools</h5>
+                <form method="get" class="row g-3">
+                    <div class="col-md-3">
+                        {{ filter_form.departure_date }}
+                    </div>
+                    <div class="col-md-2">
+                        {{ filter_form.car_size }}
+                    </div>
+                    <div class="col-md-2">
+                        {{ filter_form.min_seats }}
+                    </div>
+                    <div class="col-md-2">
+                        {{ filter_form.departure_location }}
+                    </div>
+                    <div class="col-md-3">
+                        {{ filter_form.destination }}
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-filter"></i> Apply Filters
+                        </button>
+                        <a href="{% url 'carpool_view' %}" class="btn btn-secondary">
+                            <i class="fas fa-redo"></i> Clear Filters
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for carpool in carpool_listings %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    {% if carpool.driver_photo %}
+                        <img src="{{ carpool.driver_photo.url }}" alt="{{ carpool.driver.get_full_name }}" 
+                             class="rounded-circle me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                    {% else %}
+                        <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center me-3" 
+                             style="width: 60px; height: 60px;">
+                            <i class="fas fa-user fa-2x text-white"></i>
+                        </div>
+                    {% endif %}
+                    <div>
+                        <h6 class="mb-0">{{ carpool.driver.get_full_name|default:carpool.driver.username }}</h6>
+                        <small class="text-muted">Driver</small>
+                    </div>
+                </div>
+                
+                <h5 class="card-title">
+                    <i class="fas fa-map-marker-alt text-success"></i> {{ carpool.departure_location }}
+                    <i class="fas fa-arrow-right mx-2"></i>
+                    <i class="fas fa-map-marker-alt text-danger"></i> {{ carpool.destination }}
+                </h5>
+                
+                <p class="card-text">
+                    <strong><i class="fas fa-calendar"></i> Date:</strong> {{ carpool.departure_date }}<br>
+                    <strong><i class="fas fa-clock"></i> Time:</strong> {{ carpool.departure_time }}<br>
+                    <strong><i class="fas fa-car"></i> Car:</strong> {{ carpool.car.make }} {{ carpool.car.model }} ({{ carpool.car.get_size_display }})<br>
+                    <strong><i class="fas fa-chair"></i> Seats:</strong> 
+                    <span class="badge bg-success">{{ carpool.available_seats }} available</span> / 
+                    <span class="badge bg-info">{{ carpool.booked_seats }} booked</span>
+                </p>
+                
+                <h4 class="text-primary">${{ carpool.price_per_seat }} <small class="text-muted">per seat</small></h4>
+                
+                {% if carpool.notes %}
+                <p class="card-text"><small class="text-muted">{{ carpool.notes|truncatewords:15 }}</small></p>
+                {% endif %}
+                
+                <div class="d-grid">
+                    <button class="btn btn-success" {% if carpool.available_seats == 0 %}disabled{% endif %}>
+                        <i class="fas fa-check"></i> Book Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i> No carpool listings available. Try adjusting your filters!
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

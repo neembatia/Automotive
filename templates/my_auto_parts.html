@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}My Auto Parts - Automotive Platform{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2><i class="fas fa-list"></i> My Auto Parts Listings</h2>
+            <a href="{% url 'create_auto_part_listing' %}" class="btn btn-success">
+                <i class="fas fa-plus"></i> List New Part
+            </a>
+        </div>
+    </div>
+</div>
+
+{% if user_parts %}
+<div class="row g-4">
+    {% for part in user_parts %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <!-- Image -->
+            {% if part.image1 %}
+                <img src="{{ part.image1.url }}" class="card-img-top" alt="{{ part.name }}" 
+                     style="height: 200px; object-fit: cover;">
+            {% else %}
+                <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" 
+                     style="height: 200px;">
+                    <i class="fas fa-cogs fa-3x text-white"></i>
+                </div>
+            {% endif %}
+            
+            <div class="card-body">
+                <!-- Status Badges -->
+                <div class="mb-2">
+                    <span class="badge bg-info">{{ part.get_category_display }}</span>
+                    <span class="badge {% if part.is_active %}bg-success{% else %}bg-danger{% endif %}">
+                        {% if part.is_active %}Active{% else %}Inactive{% endif %}
+                    </span>
+                </div>
+                
+                <!-- Part Name -->
+                <h5 class="card-title">{{ part.name }}</h5>
+                
+                <!-- Price & Quantity -->
+                <h4 class="text-primary">${{ part.price }}</h4>
+                <p class="text-muted small">
+                    <i class="fas fa-boxes"></i> {{ part.quantity }} available
+                </p>
+                
+                <!-- Description -->
+                <p class="card-text">{{ part.description|truncatewords:15 }}</p>
+                
+                <!-- Compatibility -->
+                {% if part.compatible_make %}
+                <p class="small text-muted">
+                    <i class="fas fa-car"></i> {{ part.compatible_make }}
+                    {% if part.compatible_model %}{{ part.compatible_model }}{% endif %}
+                </p>
+                {% endif %}
+            </div>
+            
+            <div class="card-footer">
+                <div class="d-flex justify-content-between align-items-center">
+                    <small class="text-muted">
+                        Posted {{ part.created_at|timesince }} ago
+                    </small>
+                </div>
+                
+                <div class="btn-group w-100 mt-2" role="group">
+                    <a href="{% url 'auto_part_detail' part.id %}" class="btn btn-sm btn-outline-primary">
+                        <i class="fas fa-eye"></i> View
+                    </a>
+                    <a href="{% url 'edit_auto_part' part.id %}" class="btn btn-sm btn-outline-warning">
+                        <i class="fas fa-edit"></i> Edit
+                    </a>
+                    <a href="{% url 'toggle_auto_part_status' part.id %}" class="btn btn-sm btn-outline-info">
+                        <i class="fas fa-{% if part.is_active %}eye-slash{% else %}eye{% endif %}"></i>
+                        {% if part.is_active %}Hide{% else %}Show{% endif %}
+                    </a>
+                    <a href="{% url 'delete_auto_part' part.id %}" class="btn btn-sm btn-outline-danger"
+                       onclick="return confirm('Are you sure you want to delete this listing?')">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Statistics -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card bg-light">
+            <div class="card-body">
+                <h5 class="card-title">Your Listings Statistics</h5>
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <h3 class="text-primary">{{ user_parts|length }}</h3>
+                        <p class="text-muted">Total Listings</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h3 class="text-success">{{ user_parts|dictsort:"is_active"|last|length|default:0 }}</h3>
+                        <p class="text-muted">Active</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h3 class="text-info">{{ user_parts|length }}</h3>
+                        <p class="text-muted">Total Parts</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h3 class="text-warning">${{ user_parts|length|default:0 }}</h3>
+                        <p class="text-muted">Total Value</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% else %}
+<div class="row">
+    <div class="col-12">
+        <div class="alert alert-info text-center py-5">
+            <i class="fas fa-cogs fa-4x mb-3"></i>
+            <h4>No Parts Listed Yet</h4>
+            <p class="mb-4">You haven't listed any auto parts for sale. Start listing to reach potential buyers!</p>
+            <a href="{% url 'create_auto_part_listing' %}" class="btn btn-success btn-lg">
+                <i class="fas fa-plus-circle"></i> List Your First Part
+            </a>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

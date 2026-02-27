@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Customer Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">Welcome, {{ user.get_full_name|default:user.username }}!</h2>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-shopping-cart fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Browse Cars for Sale</h5>
+                <p class="card-text">Explore our marketplace for vehicles</p>
+                <a href="{% url 'car_sales' %}" class="btn btn-primary">
+                    <i class="fas fa-arrow-right"></i> View Cars
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-users fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Find Carpool</h5>
+                <p class="card-text">Search for available carpool rides</p>
+                <a href="{% url 'carpool_view' %}" class="btn btn-success">
+                    <i class="fas fa-arrow-right"></i> View Carpools
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-shield-alt fa-3x text-warning mb-3"></i>
+                <h5 class="card-title">Get Insurance</h5>
+                <p class="card-text">Compare insurance providers</p>
+                <a href="{% url 'insurance' %}" class="btn btn-warning">
+                    <i class="fas fa-arrow-right"></i> View Insurance
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-cog fa-3x text-info mb-3"></i>
+                <h5 class="card-title">Settings</h5>
+                <p class="card-text">Manage your profile and cars</p>
+                <a href="{% url 'settings' %}" class="btn btn-info">
+                    <i class="fas fa-arrow-right"></i> Settings
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if has_car %}
+<div class="row mt-5">
+    <div class="col-12">
+        <h4 class="mb-3">Additional Dashboards</h4>
+        <p class="text-muted">Since you have registered a car, you can access these additional features:</p>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="dashboard-card carpool">
+            <h4><i class="fas fa-car-side"></i> Carpool Dashboard</h4>
+            <p>Offer carpool rides and manage your bookings</p>
+            <a href="{% url 'carpool_dashboard' %}" class="btn btn-light">
+                <i class="fas fa-arrow-right"></i> Manage Carpools
+            </a>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="dashboard-card seller">
+            <h4><i class="fas fa-tag"></i> Seller Dashboard</h4>
+            <p>List your cars for sale or lease</p>
+            <a href="{% url 'seller_dashboard' %}" class="btn btn-light">
+                <i class="fas fa-arrow-right"></i> Manage Listings
+            </a>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="alert alert-info">
+            <h5><i class="fas fa-info-circle"></i> Unlock More Features!</h5>
+            <p class="mb-0">
+                Register your car in <a href="{% url 'settings' %}">Settings</a> to access the Carpool and Seller dashboards.
+            </p>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
