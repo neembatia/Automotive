@@ -354,7 +354,7 @@ This project is licensed under the MIT License.
 
 For issues and questions:
 - Create an issue on GitHub
-- Contact: support@automotiveplatform.com
+- Contact: dannmbatia@gmail.com
 
 ## Acknowledgments
 
