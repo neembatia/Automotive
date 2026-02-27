@@ -365,4 +365,4 @@ For issues and questions:
 
 ---
 
-**Note**: This application is currently using SQLite for local development and testing. Firebase integration is configured and ready to be activated when you're ready to connect to your Firebase project.
+
